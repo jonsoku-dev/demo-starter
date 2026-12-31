@@ -4,13 +4,14 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { INestApplication } from '@nestjs/common';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { readConfig } from './config.ts';
 import { createApp } from './create-app.ts';
 
 let app: INestApplication;
 let url: string;
 
 beforeEach(async () => {
-  app = await createApp({ logger: false });
+  app = await createApp(readConfig({}), false);
   await app.listen(0, '127.0.0.1');
   url = await app.getUrl();
 });

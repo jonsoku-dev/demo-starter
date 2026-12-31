@@ -4,10 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { QuestionService } from '@demo/domain';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import { readConfig } from './config.ts';
 import { createApp } from './create-app.ts';
 import { createMcpServer } from './mcp/create-mcp-server.ts';
 
-const app = await createApp({ logger: false });
+const app = await createApp(readConfig(process.env), false);
 app.useStaticAssets(fileURLToPath(new URL('web', import.meta.url)));
 await app.listen(0, '127.0.0.1');
 const url = await app.getUrl();

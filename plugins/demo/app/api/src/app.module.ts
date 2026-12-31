@@ -1,23 +1,32 @@
 import { randomUUID } from 'node:crypto';
-import { InMemoryQuestions, QuestionService } from '@demo/domain';
-import { Module } from '@nestjs/common';
+import { InMemoryQuestions, type QuestionRepository, QuestionService } from '@demo/domain';
+import { type DynamicModule, Module } from '@nestjs/common';
+import type { Config } from './config.ts';
 import { HealthController } from './http/health.controller.ts';
 import { QuestionsController } from './http/questions.controller.ts';
 import { McpController } from './mcp/mcp.controller.ts';
 
-/** 포트에 어떤 구현을 끼울지는 여기에서만 정합니다. */
-@Module({
-  controllers: [HealthController, QuestionsController, McpController],
-  providers: [
-    {
-      provide: QuestionService,
-      useFactory: () =>
-        new QuestionService({
-          questions: new InMemoryQuestions(),
-          newId: randomUUID,
-          now: () => new Date(),
-        }),
-    },
-  ],
-})
-export class AppModule {}
+/** STORAGE 값마다 끼울 구현. 구현을 더하면 여기에 한 줄 적습니다. */
+const storages: Record<Config['STORAGE'], () => QuestionRepository> = {
+  memory: () => new InMemoryQuestions(),
+};
+
+@Module({ controllers: [HealthController, QuestionsController, McpController] })
+export class AppModule {
+  static with(config: Config): DynamicModule {
+    return {
+      module: AppModule,
+      providers: [
+        {
+          provide: QuestionService,
+          useFactory: () =>
+            new QuestionService({
+              questions: storages[config.STORAGE](),
+              newId: randomUUID,
+              now: () => new Date(),
+            }),
+        },
+      ],
+    };
+  }
+}

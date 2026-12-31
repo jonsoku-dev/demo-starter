@@ -10,7 +10,7 @@
       "entry": ["src/main.tsx"]
     },
     "plugins/*/app/api": {
-      "entry": ["src/{main,plugin}.ts", "build.ts"]
+      "entry": ["src/{main,plugin}.ts"]
     }
   }
 }
