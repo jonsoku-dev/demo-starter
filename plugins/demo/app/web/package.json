@@ -8,7 +8,9 @@
   },
   "dependencies": {
     "@demo/contract": "workspace:*",
+    "@demo/ui": "workspace:*",
     "@tanstack/react-query": "catalog:",
+    "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

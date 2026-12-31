@@ -1,0 +1,25 @@
+/* 색은 여기에서만 정합니다. 화면 코드에서는 bg-surface처럼 이름으로 씁니다. */
+@source "./";
+
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fafaf9, #1c1917);
+  --text: light-dark(#1c1917, #fafaf9);
+  --text-muted: light-dark(#57534e, #a8a29e);
+  --border: light-dark(#78716c, #a8a29e);
+  --action: light-dark(#1d4ed8, #93c5fd);
+  --on-action: light-dark(#ffffff, #172554);
+  --positive: light-dark(#15803d, #86efac);
+  --negative: light-dark(#b91c1c, #fca5a5);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+}

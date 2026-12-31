@@ -8,13 +8,17 @@
   },
   "dependencies": {
     "@demo/contract": "workspace:*",
+    "@demo/domain": "workspace:*",
+    "@modelcontextprotocol/sdk": "catalog:",
     "@nestjs/common": "catalog:",
     "@nestjs/core": "catalog:",
     "@nestjs/platform-express": "catalog:",
     "reflect-metadata": "catalog:",
-    "rxjs": "catalog:"
+    "rxjs": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
+    "@types/express": "catalog:",
     "@types/node": "catalog:",
     "tsx": "catalog:"
   }

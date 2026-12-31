@@ -24,6 +24,21 @@ pnpm dev
 | `pnpm doctor:local` | 빠진 것과 해결 방법을 알려 줌                                       |
 | `pnpm graph`        | `demo.graph.json`을 검사하고 [모듈 그림](docs/graph.md)을 다시 그림 |
 
+## 예제 기능
+
+"이 데모에서 확인할 것"을 적고 맞음·틀림을 남기는 목록입니다. 화면, HTTP API, MCP 도구가 같은 코드를 씁니다. 새 기능은 이 순서로 따라 만들면 됩니다.
+
+1. `packages/domain`: 규칙과 유스케이스, 저장소 포트
+2. `packages/contract`: 주고받는 데이터의 모양
+3. `plugins/demo/app/api`: HTTP 컨트롤러와 MCP 도구
+4. `plugins/demo/app/web`: 화면. 색과 버튼은 `packages/ui`
+
+`pnpm dev`가 켜져 있을 때 에이전트에 연결하려면 이렇게 합니다.
+
+```bash
+claude mcp add --transport http demo-dev http://127.0.0.1:3000/mcp
+```
+
 ## 라이브러리 더하기
 
 자주 쓰는 라이브러리는 버전만 `pnpm-workspace.yaml`에 적어 두었습니다. 필요할 때 이렇게 설치합니다.
