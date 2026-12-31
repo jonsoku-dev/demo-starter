@@ -26,7 +26,10 @@ function stubApi(initial: Question[]) {
         questions = [...questions, added];
         return reply(added, 201);
       }
-      const answered = { ...question(id, ''), answer: { result: body.result, note: '' } };
+      const answered = {
+        ...question(id, ''),
+        answer: { result: body.result, note: body.note ?? '' },
+      };
       questions = questions.map((item) =>
         item.id === id ? { ...answered, text: item.text } : item,
       );
@@ -71,16 +74,54 @@ describe('확인할 것 목록', () => {
     expect(screen.getByLabelText<HTMLInputElement>('확인할 것').value).toBe('');
   });
 
-  it('결과를 남기면 고르는 단추가 사라진다', async () => {
+  it('메모와 함께 결과를 남긴다', async () => {
     stubApi([question('q1', '첫째'), question('q2', '둘째')]);
     render(<App />);
     const row = within((await screen.findByText('첫째')).closest('li') as HTMLElement);
 
     fireEvent.click(row.getByRole('button', { name: '틀림' }));
+    const note = row.getByLabelText('알게 된 것 (선택)');
+    expect(document.activeElement).toBe(note);
+    fireEvent.change(note, { target: { value: '평균 1.4초' } });
+    fireEvent.click(row.getByRole('button', { name: '틀림으로 남기기' }));
 
     expect(await screen.findByText('1개 남음')).toBeTruthy();
     expect(row.queryByRole('button')).toBeNull();
     expect(row.getByText('틀림')).toBeTruthy();
+    expect(row.getByText('평균 1.4초')).toBeTruthy();
+  });
+
+  it('잘못 골랐으면 남기기 전에 취소할 수 있다', async () => {
+    stubApi([question('q1', '첫째')]);
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: '맞음' }));
+    fireEvent.click(screen.getByRole('button', { name: '취소' }));
+
+    expect(screen.getByRole('button', { name: '틀림' })).toBeTruthy();
+    expect(screen.getByText('1개 남음')).toBeTruthy();
+  });
+
+  it('옮겨 적을 수 있게 결과를 복사한다', async () => {
+    const writeText = vi.fn<Clipboard['writeText']>(async () => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    stubApi([question('q1', '첫째', { result: 'confirmed', note: '' })]);
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: '결과 복사' }));
+
+    expect(await screen.findByRole('button', { name: '복사했어요' })).toBeTruthy();
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('첫째'));
+  });
+
+  it('복사하지 못하면 알려 준다', async () => {
+    vi.stubGlobal('navigator', { clipboard: { writeText: () => Promise.reject(new Error()) } });
+    stubApi([question('q1', '첫째')]);
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: '결과 복사' }));
+
+    expect((await screen.findByRole('alert')).textContent).toBe('복사하지 못했어요');
   });
 
   it('불러오지 못하면 다시 시도할 수 있다', async () => {

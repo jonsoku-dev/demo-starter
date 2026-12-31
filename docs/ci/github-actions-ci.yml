@@ -9,6 +9,20 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: demo_test
+          MYSQL_USER: demo
+          MYSQL_PASSWORD: demo
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports: ["3307:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h127.0.0.1 -udemo -pdemo"
+          --health-interval 2s --health-retries 30
+    env:
+      TEST_DATABASE_URL: mysql://demo:demo@127.0.0.1:3307/demo_test?allowPublicKeyRetrieval=true
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

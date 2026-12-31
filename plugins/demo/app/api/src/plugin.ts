@@ -8,7 +8,7 @@ import { readConfig } from './config.ts';
 import { createApp } from './create-app.ts';
 import { createMcpServer } from './mcp/create-mcp-server.ts';
 
-const app = await createApp(readConfig(process.env), false);
+const app = await createApp(readConfig(process.env), new URL('drizzle/', import.meta.url), false);
 app.useStaticAssets(fileURLToPath(new URL('web', import.meta.url)));
 await app.listen(0, '127.0.0.1');
 const url = await app.getUrl();

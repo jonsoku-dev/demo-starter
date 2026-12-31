@@ -17,7 +17,11 @@
     "lint": "biome check . && oxlint --deny-warnings && knip && pnpm graph:check",
     "typecheck": "tsc -p tsconfig.json && pnpm -r run typecheck",
     "test": "vitest run",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "db:up": "docker compose up -d --wait mysql",
+    "db:down": "docker compose stop",
+    "db:generate": "pnpm --filter @demo/api run db:generate",
+    "test:db": "docker compose up -d --wait mysql-test && node --env-file=.env.test node_modules/vitest/vitest.mjs run --project @demo/api"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

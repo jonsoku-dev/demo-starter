@@ -1,6 +1,6 @@
 {
   "name": "demo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "화면과 API를 함께 담은 데모 플러그인입니다.",
   "skills": "./skills/",
   "interface": {
@@ -13,7 +13,8 @@
     "demo": {
       "command": "node",
       "args": ["./dist/plugin.mjs"],
-      "cwd": "."
+      "cwd": ".",
+      "env_vars": ["STORAGE", "DATABASE_URL"]
     }
   }
 }
