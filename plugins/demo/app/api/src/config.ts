@@ -6,7 +6,10 @@ const logLevels = ['error', 'warn', 'log', 'debug'] as const;
 export const configSchema = z.object({
   PORT: z.coerce.number().int().min(0).max(65535).default(3000),
   LOG_LEVEL: z.enum(logLevels).default('warn'),
-  STORAGE: z.enum(['memory']).default('memory'),
+  STORAGE: z.enum(['memory', 'mysql']).default('memory'),
+  DATABASE_URL: z
+    .url({ protocol: /^mysql$/ })
+    .default('mysql://demo:demo@127.0.0.1:3306/demo?allowPublicKeyRetrieval=true'),
 });
 
 export type Config = z.infer<typeof configSchema>;

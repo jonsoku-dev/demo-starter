@@ -22,6 +22,8 @@ pnpm dev
 | `pnpm build`        | 설치할 플러그인을 묶음                                              |
 | `pnpm check`        | 린트, 타입, 테스트를 모두 돌림                                      |
 | `pnpm format`       | 포맷과 import 순서를 고침                                           |
+| `pnpm db:up`        | MySQL 8.0을 켬. 끄기는 `pnpm db:down`                               |
+| `pnpm test:db`      | 진짜 MySQL에서 저장소를 검사함                                      |
 | `pnpm doctor:local` | 빠진 것과 해결 방법을 알려 줌                                       |
 | `pnpm graph`        | `demo.graph.json`을 검사하고 [모듈 그림](docs/graph.md)을 다시 그림 |
 
@@ -31,9 +33,23 @@ pnpm dev
 
 비밀값은 관리 도구로 `pnpm dev`를 실행할 때 넣으면 파일에 남지 않습니다. 밖에서 넣은 값이 `.env`보다 우선합니다.
 
+## 끈 뒤에도 내용 남기기
+
+기본은 메모리라서 끄면 사라집니다. 남기려면 Docker로 MySQL 8.0을 켭니다.
+
+```bash
+pnpm db:up
+STORAGE=mysql pnpm dev
+```
+
+- 표를 고치려면 `plugins/demo/app/api/src/storage/schema.ts`를 고치고 `pnpm db:generate`를 실행합니다. 켤 때 자동으로 반영됩니다.
+- `pnpm test:db`는 따로 띄운 테스트용 MySQL에서 저장소를 검사합니다. 개발하던 내용은 건드리지 않습니다.
+- 3306 포트를 이미 쓰고 있으면 `MYSQL_PORT=3316 pnpm db:up`으로 켜고 `DATABASE_URL`의 포트도 바꿉니다.
+- 설치한 플러그인에서도 쓰려면 `STORAGE=mysql`을 정한 터미널에서 에이전트를 켭니다. 에이전트를 여러 개 켜도 같은 목록을 봅니다.
+
 ## 예제 기능
 
-"이 데모에서 확인할 것"을 적고 맞음·틀림을 남기는 목록입니다. 화면, HTTP API, MCP 도구가 같은 코드를 씁니다. 새 기능은 이 순서로 따라 만들면 됩니다.
+"이 데모에서 확인할 것"을 적고 맞음·틀림을 남기는 목록입니다. "결과 복사"로 회사 PR이나 티켓에 붙여 넣을 글을 얻습니다. 화면, HTTP API, MCP 도구가 같은 코드를 씁니다. 새 기능은 이 순서로 따라 만들면 됩니다.
 
 1. `packages/domain`: 규칙과 유스케이스, 저장소 포트
 2. `packages/contract`: 주고받는 데이터의 모양

@@ -16,7 +16,7 @@ const answer = <T extends Record<string, unknown>>(content: T) => ({
 
 /** 화면이 쓰는 것과 같은 유스케이스를 에이전트의 도구로 내놓습니다. */
 export function createMcpServer(questions: QuestionService): McpServer {
-  const server = new McpServer({ name: 'demo', version: '0.1.0' });
+  const server = new McpServer({ name: 'demo', version: '0.2.0' });
 
   server.registerTool(
     'list_questions',

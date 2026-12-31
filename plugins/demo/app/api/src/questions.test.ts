@@ -7,11 +7,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readConfig } from './config.ts';
 import { createApp } from './create-app.ts';
 
+const migrations = new URL('../drizzle/', import.meta.url);
 let app: INestApplication;
 let url: string;
 
 beforeEach(async () => {
-  app = await createApp(readConfig({}), false);
+  app = await createApp(readConfig({}), migrations, false);
   await app.listen(0, '127.0.0.1');
   url = await app.getUrl();
 });

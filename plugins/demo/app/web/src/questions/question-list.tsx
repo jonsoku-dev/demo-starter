@@ -1,6 +1,7 @@
 import { Button } from '@demo/ui';
 import { useQuery } from '@tanstack/react-query';
 import { questionsQuery } from './api.ts';
+import { CopyResults } from './copy-results.tsx';
 import { QuestionItem } from './question-item.tsx';
 
 export function QuestionList() {
@@ -25,9 +26,12 @@ export function QuestionList() {
   }
   return (
     <section className="grid gap-2">
-      <p className="text-sm text-text-muted">
-        {questions.data.filter(({ answer }) => !answer).length}개 남음
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-text-muted">
+          {questions.data.filter(({ answer }) => !answer).length}개 남음
+        </p>
+        <CopyResults questions={questions.data} />
+      </div>
       <ul>
         {questions.data.map((question) => (
           <QuestionItem key={question.id} question={question} />

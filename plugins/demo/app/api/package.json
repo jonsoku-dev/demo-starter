@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "tsx watch --clear-screen=false src/main.ts",
     "build": "node build.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@demo/contract": "workspace:*",
@@ -14,6 +15,8 @@
     "@nestjs/common": "catalog:",
     "@nestjs/core": "catalog:",
     "@nestjs/platform-express": "catalog:",
+    "drizzle-orm": "catalog:",
+    "mysql2": "catalog:",
     "reflect-metadata": "catalog:",
     "rxjs": "catalog:",
     "zod": "catalog:"
@@ -21,6 +24,7 @@
   "devDependencies": {
     "@types/express": "catalog:",
     "@types/node": "catalog:",
+    "drizzle-kit": "catalog:",
     "esbuild": "catalog:",
     "tsx": "catalog:"
   }

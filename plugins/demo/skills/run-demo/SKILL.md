@@ -8,7 +8,7 @@ description: 이 데모의 화면과 API를 띄우거나, 떠 있는지 확인�
 
 ## 플러그인으로 설치한 경우
 
-이미 켜져 있습니다. `get_screen_url` 도구로 화면 주소를 받아 사용자에게 알려 줍니다. `add_question`과 `answer_question`으로 고친 것은 화면에 바로 나옵니다. 에이전트를 끄면 화면과 적은 내용도 사라집니다.
+이미 켜져 있습니다. `get_screen_url` 도구로 화면 주소를 받아 사용자에게 알려 줍니다. `add_question`과 `answer_question`으로 고친 것은 화면에 바로 나옵니다. 에이전트를 끄면 화면도 꺼지고, `STORAGE=mysql`이 아니면 적은 내용도 사라집니다.
 
 ## 저장소에서 개발하는 경우
 

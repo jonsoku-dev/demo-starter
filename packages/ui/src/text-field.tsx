@@ -1,6 +1,6 @@
-import { type InputHTMLAttributes, useId } from 'react';
+import { type ComponentProps, useId } from 'react';
 
-type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & { label: string };
+type TextFieldProps = Omit<ComponentProps<'input'>, 'id'> & { label: string };
 
 export function TextField({ label, className = '', ...props }: TextFieldProps) {
   const id = useId();

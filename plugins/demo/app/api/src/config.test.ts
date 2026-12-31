@@ -5,7 +5,12 @@ import { configSchema, readConfig } from './config.ts';
 
 describe('readConfig', () => {
   it('아무것도 정하지 않아도 뜬다', () => {
-    expect(readConfig({})).toEqual({ PORT: 3000, LOG_LEVEL: 'warn', STORAGE: 'memory' });
+    expect(readConfig({})).toEqual({
+      PORT: 3000,
+      LOG_LEVEL: 'warn',
+      STORAGE: 'memory',
+      DATABASE_URL: 'mysql://demo:demo@127.0.0.1:3306/demo?allowPublicKeyRetrieval=true',
+    });
   });
 
   it('잘못된 값은 이름과 함께 한꺼번에 알려 준다', () => {
@@ -22,7 +27,7 @@ describe('readConfig', () => {
     );
     const names = Object.keys(configSchema.shape).filter((name) => name !== 'PORT');
 
-    expect(Object.keys(example)).toEqual(names);
+    expect(Object.keys(example).toSorted()).toEqual(names.toSorted());
     expect(readConfig(example)).toEqual(readConfig({}));
   });
 });
