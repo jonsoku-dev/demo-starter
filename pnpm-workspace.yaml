@@ -1,0 +1,48 @@
+packages:
+  - packages/*
+  - plugins/*/app/*
+
+# 버전은 여기에서만 고칩니다. 패키지에서는 "catalog:"로 씁니다.
+catalog:
+  # 도구
+  "@biomejs/biome": ~2.6.12
+  "@types/node": ^26.6.12
+  knip: ^6.59.0
+  oxlint: ~1.100.0
+  tsx: ^4.23.18
+  typescript: ~7.1.2
+  vite: ^8.4.6
+  vitest: ^5.1.2
+  # 화면
+  "@tailwindcss/vite": ^4.3.5
+  "@tanstack/react-query": ^5.109.0
+  "@testing-library/react": ^16.3.3
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.2.0
+  "@vitejs/plugin-react": ^6.4.0
+  jsdom: ^31.3.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tailwindcss: ^4.3.5
+  # 서버
+  "@nestjs/common": ^12.8.0
+  "@nestjs/core": ^12.8.0
+  "@nestjs/platform-express": ^12.8.0
+  reflect-metadata: ^0.2.2
+  rxjs: ^7.8.2
+  zod: ^4.6.7
+  # 쓸 때 설치하는 것: pnpm --filter <패키지> add <이름>@catalog:
+  "@tanstack/react-form": ^1.33.6
+  "@tanstack/react-router": ^1.172.1
+  "@tanstack/react-table": ^9.3.8
+  "@xyflow/react": ^13.1.0
+  drizzle-kit: ^0.31.11
+  drizzle-orm: ^0.45.4
+  ioredis: ^6.2.0
+  lucide-react: ^1.98.0
+  mysql2: ^3.27.0
+  zustand: ^5.1.1
+
+# esbuild는 플랫폼별 실행 파일을 따로 받아서 설치 스크립트가 필요 없습니다.
+allowBuilds:
+  esbuild: false

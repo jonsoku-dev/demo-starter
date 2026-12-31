@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "exclude": ["catalog"],
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/{dev,graph-cli,doctor-cli}.ts"],
+      "project": ["scripts/**/*.ts"]
+    },
+    "plugins/*/app/web": {
+      "entry": ["src/main.tsx"]
+    }
+  }
+}
