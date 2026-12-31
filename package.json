@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.ts",
+    "build": "pnpm -r run build",
     "doctor:local": "node scripts/doctor-cli.ts",
     "graph": "node scripts/graph-cli.ts write",
     "graph:check": "node scripts/graph-cli.ts check",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@modelcontextprotocol/sdk": "catalog:",
     "@types/node": "catalog:",
     "knip": "catalog:",
     "oxlint": "catalog:",

@@ -1,5 +1,10 @@
-import { z } from 'zod';
-
-export const healthSchema = z.object({ status: z.literal('ok') });
-
-export type Health = z.infer<typeof healthSchema>;
+export { type Health, healthSchema } from './health.ts';
+export {
+  type AddQuestion,
+  type AnswerQuestion,
+  addQuestionSchema,
+  answerQuestionSchema,
+  type Question,
+  questionListSchema,
+  questionSchema,
+} from './questions.ts';

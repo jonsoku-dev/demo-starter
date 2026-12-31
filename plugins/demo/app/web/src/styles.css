@@ -1,16 +1,2 @@
 @import "tailwindcss";
-
-:root {
-  color-scheme: light dark;
-  --surface: light-dark(#fafaf9, #1c1917);
-  --text: light-dark(#1c1917, #fafaf9);
-  --text-muted: light-dark(#57534e, #a8a29e);
-  --border: light-dark(#a8a29e, #78716c);
-}
-
-@theme inline {
-  --color-surface: var(--surface);
-  --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-border: var(--border);
-}
+@import "@demo/ui/styles.css";

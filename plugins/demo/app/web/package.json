@@ -4,11 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build": "vite build --outDir ../../dist/web --emptyOutDir",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@demo/contract": "workspace:*",
+    "@demo/ui": "workspace:*",
     "@tanstack/react-query": "catalog:",
+    "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

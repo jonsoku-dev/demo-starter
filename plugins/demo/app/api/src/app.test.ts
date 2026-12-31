@@ -1,6 +1,7 @@
 import { healthSchema } from '@demo/contract';
 import type { INestApplication } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { readConfig } from './config.ts';
 import { createApp } from './create-app.ts';
 
 describe('API', () => {
@@ -8,7 +9,7 @@ describe('API', () => {
   let url: string;
 
   beforeAll(async () => {
-    app = await createApp({ logger: false });
+    app = await createApp(readConfig({}), false);
     await app.listen(0, '127.0.0.1');
     url = await app.getUrl();
   });

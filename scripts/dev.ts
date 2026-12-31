@@ -1,9 +1,14 @@
 // demo.graph.json의 순서대로 포트가 있는 모듈을 띄웁니다. Ctrl+C로 모두 끕니다.
 import { type ChildProcess, spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { startOrder } from './graph.ts';
 import { findFreePort, waitForPort } from './ports.ts';
 import { readGraph, root } from './workspace.ts';
+
+const envFile = join(root, '.env');
+// 이미 정해진 값은 덮어쓰지 않습니다. 밖에서 넣어 준 값이 이깁니다.
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const graph = readGraph();
 const urls = new Map<string, string>();

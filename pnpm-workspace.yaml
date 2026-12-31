@@ -6,6 +6,7 @@ packages:
 catalog:
   # 도구
   "@biomejs/biome": ~2.6.12
+  "@types/express": ^5.0.0
   "@types/node": ^26.6.12
   knip: ^6.59.0
   oxlint: ~1.100.0
@@ -20,11 +21,13 @@ catalog:
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.2.0
   "@vitejs/plugin-react": ^6.4.0
+  esbuild: ^0.28.2
   jsdom: ^31.3.0
   react: ^19.3.1
   react-dom: ^19.3.1
   tailwindcss: ^4.3.5
   # 서버
+  "@modelcontextprotocol/sdk": ^1.32.3
   "@nestjs/common": ^12.8.0
   "@nestjs/core": ^12.8.0
   "@nestjs/platform-express": ^12.8.0
@@ -46,3 +49,6 @@ catalog:
 # esbuild는 플랫폼별 실행 파일을 따로 받아서 설치 스크립트가 필요 없습니다.
 allowBuilds:
   esbuild: false
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.98.0

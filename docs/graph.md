@@ -6,8 +6,12 @@
 ```mermaid
 flowchart LR
   contract["contract<br/>packages/contract"]
+  domain["domain<br/>packages/domain"]
+  ui["ui<br/>packages/ui"]
   api["api<br/>plugins/demo/app/api"]
   web["web<br/>plugins/demo/app/web"]
+  api --> domain
+  web --> ui
   api --> contract
   web --> contract
   web -.-> api
