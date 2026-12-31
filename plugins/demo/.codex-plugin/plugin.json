@@ -1,0 +1,12 @@
+{
+  "name": "demo",
+  "version": "0.1.0",
+  "description": "화면과 API를 함께 담은 데모 플러그인입니다.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "데모",
+    "shortDescription": "화면과 API를 함께 담은 데모",
+    "developerName": "jonsoku-dev",
+    "category": "Developer Tools"
+  }
+}

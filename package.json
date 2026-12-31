@@ -1,0 +1,30 @@
+{
+  "name": "demo-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "doctor:local": "node scripts/doctor-cli.ts",
+    "graph": "node scripts/graph-cli.ts write",
+    "graph:check": "node scripts/graph-cli.ts check",
+    "format": "biome check --write .",
+    "lint": "biome check . && oxlint --deny-warnings && knip && pnpm graph:check",
+    "typecheck": "tsc -p tsconfig.json && pnpm -r run typecheck",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@types/node": "catalog:",
+    "knip": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}

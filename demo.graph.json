@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    { "id": "contract", "path": "packages/contract" },
+    { "id": "api", "path": "plugins/demo/app/api", "port": 3000 },
+    { "id": "web", "path": "plugins/demo/app/web", "port": 5173 }
+  ],
+  "edges": [
+    { "from": "api", "to": "contract", "type": "imports" },
+    { "from": "web", "to": "contract", "type": "imports" },
+    { "from": "web", "to": "api", "type": "calls" }
+  ]
+}
