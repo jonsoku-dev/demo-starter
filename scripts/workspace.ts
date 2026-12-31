@@ -14,13 +14,22 @@ type PackageJson = {
 };
 
 /** pnpm-workspace.yaml의 packages와 같은 폴더를 봅니다. */
-export function readManifests(graph: Graph): Manifest[] {
-  const found = globSync(['packages/*/package.json', 'plugins/*/app/*/package.json'], { cwd: root })
+const readPackages = () =>
+  globSync(['packages/*/package.json', 'plugins/*/app/*/package.json', 'services/*/package.json'], {
+    cwd: root,
+  })
     .toSorted()
     .map((file) => ({
       path: dirname(file).split(sep).join('/'),
       json: JSON.parse(readFileSync(join(root, file), 'utf8')) as PackageJson,
     }));
+
+/** 실행할 때 쓰는 바깥 라이브러리의 이름. */
+export const readDependencies = (): Set<string> =>
+  new Set(readPackages().flatMap(({ json }) => Object.keys(json.dependencies ?? {})));
+
+export function readManifests(graph: Graph): Manifest[] {
+  const found = readPackages();
   const idOf = (name: string): string => {
     const path = found.find((item) => item.json.name === name)?.path;
     return graph.nodes.find((node) => node.path === path)?.id ?? name;

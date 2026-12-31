@@ -18,13 +18,15 @@
     "typecheck": "tsc -p tsconfig.json && pnpm -r run typecheck",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
-    "db:up": "docker compose up -d --wait mysql",
+    "db:up": "docker compose up -d --wait mysql redis",
     "db:down": "docker compose stop",
     "db:generate": "pnpm --filter @demo/api run db:generate",
-    "test:db": "docker compose up -d --wait mysql-test && node --env-file=.env.test node_modules/vitest/vitest.mjs run --project @demo/api"
+    "test:db": "docker compose up -d --wait mysql-test redis-test && node --env-file=.env.test node_modules/vitest/vitest.mjs run --project @demo/api",
+    "handover": "node scripts/handover-cli.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@demo/contract": "workspace:*",
     "@modelcontextprotocol/sdk": "catalog:",
     "@types/node": "catalog:",
     "knip": "catalog:",

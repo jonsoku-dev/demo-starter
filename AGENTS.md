@@ -22,4 +22,4 @@
 
 - 패키지 매니저는 pnpm입니다. 버전은 `pnpm-workspace.yaml`의 catalog에만 적습니다.
 - Biome은 포맷과 import 정렬, Oxlint는 코드 검사, Knip은 쓰지 않는 코드와 패키지를 맡습니다.
-- DB는 Drizzle로만 다루고 SQL을 직접 쓰지 않습니다.
+- DB는 Drizzle로만 다루고 SQL을 직접 쓰지 않습니다. `sql`을 불러오면 린트가 실패합니다.

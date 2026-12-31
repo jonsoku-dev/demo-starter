@@ -8,3 +8,4 @@ export {
   questionListSchema,
   questionSchema,
 } from './questions.ts';
+export { toMarkdown } from './to-markdown.ts';

@@ -1,9 +1,10 @@
 {
   "$schema": "./node_modules/knip/schema.json",
   "exclude": ["catalog"],
+  "ignoreWorkspaces": ["services/*"],
   "workspaces": {
     ".": {
-      "entry": ["scripts/{dev,graph-cli,doctor-cli}.ts"],
+      "entry": ["scripts/{dev,graph-cli,doctor-cli,handover-cli}.ts"],
       "project": ["scripts/**/*.ts"]
     },
     "plugins/*/app/web": {

@@ -10,6 +10,7 @@ describe('readConfig', () => {
       LOG_LEVEL: 'warn',
       STORAGE: 'memory',
       DATABASE_URL: 'mysql://demo:demo@127.0.0.1:3306/demo?allowPublicKeyRetrieval=true',
+      REDIS_URL: 'redis://127.0.0.1:6379',
     });
   });
 

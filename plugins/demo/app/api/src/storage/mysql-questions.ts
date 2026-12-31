@@ -29,7 +29,7 @@ export class MysqlQuestions implements QuestionRepository {
     const pool = createPool(url);
     const repository = new MysqlQuestions(pool);
     try {
-      await pool.query('select 1');
+      (await pool.getConnection()).release();
     } catch (cause) {
       await pool.end();
       throw new Error(

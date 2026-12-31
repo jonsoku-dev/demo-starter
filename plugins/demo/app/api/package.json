@@ -16,6 +16,7 @@
     "@nestjs/core": "catalog:",
     "@nestjs/platform-express": "catalog:",
     "drizzle-orm": "catalog:",
+    "ioredis": "catalog:",
     "mysql2": "catalog:",
     "reflect-metadata": "catalog:",
     "rxjs": "catalog:",

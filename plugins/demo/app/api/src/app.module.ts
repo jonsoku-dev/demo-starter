@@ -5,6 +5,7 @@ import type { Config } from './config.ts';
 import { HealthController } from './http/health.controller.ts';
 import { QuestionsController } from './http/questions.controller.ts';
 import { McpController } from './mcp/mcp.controller.ts';
+import { CachedQuestions } from './storage/cached-questions.ts';
 import { MysqlQuestions } from './storage/mysql-questions.ts';
 
 type OpenStorage = (config: Config, migrations: URL) => Promise<QuestionRepository>;
@@ -13,6 +14,8 @@ type OpenStorage = (config: Config, migrations: URL) => Promise<QuestionReposito
 const storages: Record<Config['STORAGE'], OpenStorage> = {
   memory: async () => new InMemoryQuestions(),
   mysql: ({ DATABASE_URL }, migrations) => MysqlQuestions.connect(DATABASE_URL, migrations),
+  'mysql-redis': async (config, migrations) =>
+    CachedQuestions.connect(await storages.mysql(config, migrations), config.REDIS_URL),
 };
 
 const QUESTIONS = Symbol('QuestionRepository');

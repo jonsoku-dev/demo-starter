@@ -1,5 +1,5 @@
-import type { Question } from '@demo/contract';
 import { expect, it } from 'vitest';
+import type { Question } from './questions.ts';
 import { toMarkdown } from './to-markdown.ts';
 
 const question = (text: string, answer: Question['answer']): Question => ({

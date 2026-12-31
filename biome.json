@@ -52,6 +52,26 @@
           }
         }
       }
+    },
+    {
+      "includes": ["plugins/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "drizzle-orm": {
+                    "importNames": ["sql"],
+                    "message": "SQL을 직접 쓰지 않습니다. 꼭 필요하면 이유를 적은 파일 하나에서만 biome-ignore로 허용하세요."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }
