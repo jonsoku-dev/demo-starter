@@ -8,5 +8,12 @@
     "shortDescription": "화면과 API를 함께 담은 데모",
     "developerName": "jonsoku-dev",
     "category": "Developer Tools"
+  },
+  "mcpServers": {
+    "demo": {
+      "command": "node",
+      "args": ["./dist/plugin.mjs"],
+      "cwd": "."
+    }
   }
 }

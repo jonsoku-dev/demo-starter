@@ -19,6 +19,7 @@ pnpm dev
 | 명령                | 하는 일                                                             |
 | ------------------- | ------------------------------------------------------------------- |
 | `pnpm dev`          | 화면과 API를 함께 띄움                                              |
+| `pnpm build`        | 설치할 플러그인을 묶음                                              |
 | `pnpm check`        | 린트, 타입, 테스트를 모두 돌림                                      |
 | `pnpm format`       | 포맷과 import 순서를 고침                                           |
 | `pnpm doctor:local` | 빠진 것과 해결 방법을 알려 줌                                       |
@@ -38,6 +39,21 @@ pnpm dev
 ```bash
 claude mcp add --transport http demo-dev http://127.0.0.1:3000/mcp
 ```
+
+## 플러그인으로 설치하기
+
+`pnpm build`가 화면, API, MCP 도구를 `plugins/demo/dist`에 묶습니다. 설치한 사람은 Node만 있으면 되고, 각자의 컴퓨터에서 돕니다.
+
+```bash
+pnpm build
+claude plugin marketplace add . && claude plugin install demo@demo-starter
+codex plugin marketplace add "$PWD" && codex plugin add demo@demo-starter
+```
+
+- 설치한 뒤 "데모 화면 열어 줘"라고 하면 주소를 알려 줍니다.
+- 데모를 여러 개 설치하려면 `.claude-plugin/marketplace.json`과 두 `plugin.json`의 `name`을 데모마다 다르게 적습니다.
+- 고친 것을 다시 설치하려면 두 `plugin.json`의 `version`을 함께 올립니다.
+- `dist`는 git에 넣지 않습니다. GitHub 주소로 바로 설치하게 하려면 `git add -f plugins/demo/dist`로 넣습니다.
 
 ## 라이브러리 더하기
 

@@ -1,0 +1,14 @@
+{
+  "name": "demo-starter",
+  "owner": {
+    "name": "jonsoku-dev"
+  },
+  "description": "데모 플러그인을 설치하는 마켓플레이스",
+  "plugins": [
+    {
+      "name": "demo",
+      "source": "./plugins/demo",
+      "description": "화면과 API를 함께 담은 데모 플러그인입니다."
+    }
+  ]
+}

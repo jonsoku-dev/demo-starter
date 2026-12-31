@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build": "vite build --outDir ../../dist/web --emptyOutDir",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

@@ -8,6 +8,9 @@
     },
     "plugins/*/app/web": {
       "entry": ["src/main.tsx"]
+    },
+    "plugins/*/app/api": {
+      "entry": ["src/{main,plugin}.ts", "build.ts"]
     }
   }
 }
