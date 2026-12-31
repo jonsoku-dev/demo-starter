@@ -8,6 +8,14 @@ x-mysql: &mysql
     interval: 1s
     timeout: 3s
     retries: 60
+x-redis: &redis
+  image: redis:6.2
+  command: [redis-server, --save, "", --appendonly, "no"]
+  healthcheck:
+    test: [CMD, redis-cli, ping]
+    interval: 1s
+    timeout: 3s
+    retries: 30
 
 services:
   mysql:
@@ -32,6 +40,12 @@ services:
       }
     ports: ["127.0.0.1:3307:3306"]
     tmpfs: [/var/lib/mysql]
+  redis:
+    <<: *redis
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
+  redis-test:
+    <<: *redis
+    ports: ["127.0.0.1:6380:6379"]
 
 volumes:
   mysql:

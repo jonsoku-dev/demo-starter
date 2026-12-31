@@ -1,7 +1,7 @@
 {
   "name": "demo",
   "displayName": "데모",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "화면과 API를 함께 담은 데모 플러그인입니다.",
   "author": { "name": "jonsoku-dev" }
 }

@@ -1,4 +1,4 @@
-import type { Question } from '@demo/contract';
+import type { Question } from './questions.ts';
 
 const groups = [
   { title: '맞음', result: 'confirmed' },

@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - plugins/*/app/*
+  - services/*
 
 # 버전은 여기에서만 고칩니다. 패키지에서는 "catalog:"로 씁니다.
 catalog:

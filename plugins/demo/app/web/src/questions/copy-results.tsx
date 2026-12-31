@@ -1,8 +1,7 @@
-import type { Question } from '@demo/contract';
+import { type Question, toMarkdown } from '@demo/contract';
 import { Button } from '@demo/ui';
 import { useMutation } from '@tanstack/react-query';
 import { ClipboardCopy } from 'lucide-react';
-import { toMarkdown } from './to-markdown.ts';
 
 export function CopyResults({ questions }: { questions: Question[] }) {
   const copy = useMutation({
